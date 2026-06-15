@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("RECEPTIONIST") // SUPER_ADMIN, DOCTOR, RECEPTIONIST
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Patient {
+  id           Int           @id @default(autoincrement())
+  fullName     String
+  mobileNumber String        @unique
+  age          Int
+  gender       String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  appointments Appointment[]
+}
+
+model Appointment {
+  id               Int      @id @default(autoincrement())
+  patientId        Int
+  patient          Patient  @relation(fields: [patientId], references: [id])
+  date             DateTime
+  session          String   // MORNING, EVENING
+  status           String   @default("PENDING_APPROVAL") // PENDING_APPROVAL, APPROVED, REJECTED, CANCELLED
+  appointmentType  String   @default("ONLINE") // ONLINE, WALK_IN
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  token            Token?
+}
+
+model Token {
+  id            Int         @id @default(autoincrement())
+  appointmentId Int         @unique
+  appointment   Appointment @relation(fields: [appointmentId], references: [id])
+  tokenNumber   Int
+  date          DateTime
+  session       String      // MORNING, EVENING
+  status        String      @default("PENDING") // PENDING, CALLED, COMPLETED, NO_SHOW
+  calledAt      DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model ClinicSettings {
+  id                     Int      @id @default(autoincrement())
+  morningSessionStart    String   @default("10:00")
+  morningSessionEnd      String   @default("13:30")
+  eveningSessionStart    String   @default("18:00")
+  eveningSessionEnd      String   @default("21:30")
+  avgConsultationTimeMin Int      @default(10)
+  gracePeriodMin         Int      @default(5)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  icon        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

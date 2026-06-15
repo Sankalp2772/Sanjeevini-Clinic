@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --deep-navy: #0A1628;
+  --midnight: #0F1F3D;
+  --sage-green: #2E7D5E;
+  --sage-light: #3DA876;
+  --gold: #C9A84C;
+  --gold-muted: #8A6F34;
+  --cream: #F5F0E8;
+  --text-muted: #8A9AB5;
+  --glass-white: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.10);
+}
+
+body {
+  color: var(--cream);
+  background-color: var(--deep-navy);
+  font-family: var(--font-inter), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-cormorant), serif;
+}
+
+/* Glassmorphism utility */
+.glass-card {
+  background: var(--glass-white);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Button variants */
+.btn-primary {
+  background: var(--sage-green);
+  color: var(--cream);
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover {
+  background: var(--sage-light);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--sage-green);
+  color: var(--sage-light);
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-ghost:hover {
+  background: rgba(46,125,94,0.08);
+}
+
+/* Form inputs */
+.form-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 8px;
+  color: var(--cream);
+  font-weight: 400;
+  font-size: 15px;
+  padding: 12px 16px;
+  width: 100%;
+}
+.form-input:focus {
+  border-color: var(--sage-green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(46,125,94,0.15);
+}
+
+/* Section eyebrow */
+.eyebrow {
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--sage-green);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  flex: 1;
+  max-width: 40px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
